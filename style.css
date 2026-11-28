@@ -2216,13 +2216,15 @@ body.dark-mode .advanced-notification.error {
         max-width: 100%;
         min-height: 100dvh;
         margin: 0;
-        padding: 14px 16px;
+        padding: calc(10px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));
         border-radius: 0;
-        background: #0b0f1a;
+        background:
+            radial-gradient(120% 60% at 50% 0%, rgba(240, 185, 11, 0.07), transparent 60%),
+            #0b0f1a;
         box-shadow: none;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        justify-content: flex-start;
         align-items: stretch;
         gap: 10px;
         overflow-x: hidden;
@@ -2261,28 +2263,54 @@ body.dark-mode .advanced-notification.error {
     .game-logo {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 7px;
         min-width: 0;
         flex: 1;
     }
 
     .logo-icon {
-        font-size: 1.3em;
+        font-size: 1.35em;
+        line-height: 1;
         flex-shrink: 0;
     }
 
     .logo-text {
         display: block;
-        font-size: 1em;
+        font-size: 1.05em;
         letter-spacing: -0.01em;
         font-weight: 700;
         color: #f0b90b;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
         margin: 0;
         text-shadow: none;
         min-width: 0;
+    }
+
+    /* Connection pill: quiet, secondary — the brand and balance own the hierarchy */
+    .connection-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.65em;
+        font-weight: 600;
+        color: #94a3b8;
+        background: rgba(148, 163, 184, 0.08);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 999px;
+        padding: 3px 7px;
+        white-space: nowrap;
+    }
+
+    .connection-status.online {
+        color: #86efac;
+        background: rgba(0, 200, 83, 0.1);
+        border-color: rgba(0, 200, 83, 0.3);
+    }
+
+    .connection-status.offline {
+        color: #fca5a5;
+        background: rgba(239, 68, 68, 0.12);
+        border-color: rgba(239, 68, 68, 0.35);
     }
 
     .control-buttons {
@@ -2294,12 +2322,12 @@ body.dark-mode .advanced-notification.error {
 
     .control-btn {
         display: none;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
         background: #111827;
-        border: 1.5px solid rgba(240, 185, 11, 0.4);
-        color: #e2e8f0;
+        border: 1px solid rgba(240, 185, 11, 0.25);
+        color: #cbd5e1;
         font-size: 1em;
         position: relative;
         padding: 0;
@@ -2326,7 +2354,7 @@ body.dark-mode .advanced-notification.error {
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 6px;
         margin: 0;
         padding: 0;
         background: transparent;
@@ -2335,30 +2363,41 @@ body.dark-mode .advanced-notification.error {
     }
 
     .balance > span:first-child {
-        color: #00c853;
-        background: linear-gradient(135deg, rgba(0, 200, 83, 0.18), rgba(0, 168, 68, 0.08));
-        border: 1.5px solid #00c853;
+        color: #4ade80;
+        background: linear-gradient(135deg, rgba(0, 200, 83, 0.16), rgba(0, 168, 68, 0.07));
+        border: 1.5px solid rgba(0, 200, 83, 0.85);
         border-radius: 10px;
-        padding: 6px 12px;
+        padding: 5px 12px;
         font-weight: 700;
-        font-size: 0.98em;
-        line-height: 1.2;
+        font-size: 1em;
+        line-height: 1.25;
+        letter-spacing: 0.01em;
+        font-variant-numeric: tabular-nums;
         white-space: nowrap;
     }
 
     .streak-display,
     .bonus-display {
-        background: #111827;
-        border: 1px solid rgba(148, 163, 184, 0.2);
-        color: #94a3b8;
-        font-size: 0.72em;
+        background: rgba(17, 24, 39, 0.85);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        color: #cbd5e1;
+        font-size: 0.7em;
+        font-weight: 600;
         border-radius: 8px;
-        padding: 5px 8px;
+        padding: 5px 9px;
         margin: 0;
+        line-height: 1.2;
         display: inline-flex;
         align-items: center;
         gap: 4px;
         white-space: nowrap;
+    }
+
+    /* Next bonus reads as a full-width progress bar under the balance row */
+    .bonus-display {
+        flex: 1 1 100%;
+        justify-content: center;
+        color: #a8b3c4;
     }
 
     .theme-selector {
@@ -2379,8 +2418,10 @@ body.dark-mode .advanced-notification.error {
     .mode-pills {
         display: flex;
         width: 100%;
-        background: #111827;
-        border-radius: 10px;
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+        border-radius: 12px;
         padding: 3px;
         gap: 3px;
     }
@@ -2388,82 +2429,102 @@ body.dark-mode .advanced-notification.error {
     .mode-pill {
         flex: 1;
         min-width: 0;
-        min-height: 40px;
+        min-height: 38px;
         border: none;
-        border-radius: 8px;
+        border-radius: 9px;
         background: transparent;
         color: #94a3b8;
-        font-size: 0.8em;
+        font-size: 0.78em;
         font-weight: 600;
+        letter-spacing: 0.01em;
         cursor: pointer;
         padding: 6px 4px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        transition: background 0.15s ease, color 0.15s ease;
     }
 
     .mode-pill.active {
-        background: #f0b90b;
-        color: #0b0f1a;
-        font-weight: 700;
+        background: linear-gradient(180deg, #f7c518, #e0a800);
+        color: #1a1206;
+        font-weight: 800;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 2px 6px rgba(0, 0, 0, 0.3);
     }
 
     /* 5.4 Betting Board (hero) */
     .betting-board {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
+        grid-auto-rows: minmax(78px, 1fr);
+        gap: 8px;
         margin: 0;
+        /* Absorbs spare height on tall phones instead of leaving dead space */
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: 42vh;
     }
 
     .bet-square,
     .low-performance .bet-square {
-        min-height: 88px;
-        padding: 14px 8px;
-        border-radius: 14px;
-        background: #111827;
-        border: 2px solid rgba(240, 185, 11, 0.4);
+        min-height: 86px;
+        padding: 12px 6px;
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(24, 33, 50, 0.95), rgba(15, 21, 34, 0.95));
+        border: 1.5px solid rgba(240, 185, 11, 0.32);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 4px;
+        gap: 3px;
         transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
     .bet-square:hover {
         transform: none;
         box-shadow: none;
-        border-color: rgba(240, 185, 11, 0.4);
+        border-color: rgba(240, 185, 11, 0.32);
     }
 
     .bet-square.selected,
     .low-performance .bet-square.selected {
         border-color: #f0b90b;
-        box-shadow: 0 0 14px rgba(240, 185, 11, 0.35);
-        background: rgba(240, 185, 11, 0.1);
+        box-shadow: 0 0 0 1px rgba(240, 185, 11, 0.55), 0 6px 18px rgba(240, 185, 11, 0.22);
+        background: linear-gradient(180deg, rgba(240, 185, 11, 0.16), rgba(240, 185, 11, 0.06));
     }
 
     .bet-square .symbol {
-        font-size: 2.2em;
-        line-height: 1.1;
-        margin: 0;
+        font-size: 2.35em;
+        line-height: 1;
+        margin: 0 0 2px;
+    }
+
+    /* The black suit glyphs (♣ ♠) would disappear on a dark tile — render them light */
+    .bet-square[data-symbol="club"] .symbol,
+    .bet-square[data-symbol="spade"] .symbol {
+        filter: invert(1) brightness(1.15) grayscale(1);
     }
 
     .bet-square .symbol-name {
-        font-size: 0.75em;
+        font-size: 0.7em;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #94a3b8;
+        letter-spacing: 0.06em;
+        color: #cbd5e1;
         margin: 0;
-        font-weight: 600;
+        font-weight: 700;
     }
 
     .bet-square .bet-amount {
-        font-size: 0.85em;
-        color: #f0b90b;
+        font-size: 0.82em;
+        color: #94a3b8;
         font-weight: 700;
+        font-variant-numeric: tabular-nums;
         margin: 0;
+    }
+
+    .bet-square.selected .bet-amount,
+    .bet-square[data-bet-amount]:not([data-bet-amount="0"]) .bet-amount {
+        color: #f0b90b;
     }
 
     /* 5.5 Chip Selector */
@@ -2471,26 +2532,29 @@ body.dark-mode .advanced-notification.error {
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        gap: 14px;
+        gap: 12px;
         margin: 0;
     }
 
     .chip-selector {
         display: flex;
-        justify-content: space-evenly;
+        justify-content: space-between;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
+        padding: 0 2px;
     }
 
     .chip,
     .low-performance .chip {
-        width: 48px;
-        height: 48px;
+        width: 50px;
+        height: 50px;
         border-radius: 50%;
-        font-weight: 700;
-        font-size: 0.85em;
-        border: 2.5px solid currentColor;
-        background: #111827;
+        font-weight: 800;
+        font-size: 0.9em;
+        letter-spacing: 0.01em;
+        border: 2px solid currentColor;
+        background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.1), transparent 55%), #111827;
+        box-shadow: inset 0 0 0 3px rgba(11, 15, 26, 0.9);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -2516,13 +2580,13 @@ body.dark-mode .advanced-notification.error {
 
     .chip:hover {
         transform: none;
-        box-shadow: none;
+        box-shadow: inset 0 0 0 3px rgba(11, 15, 26, 0.9);
     }
 
     .chip.selected {
-        transform: scale(1.12);
-        box-shadow: 0 0 12px currentColor;
-        background: #1e293b;
+        transform: scale(1.08);
+        box-shadow: inset 0 0 0 3px rgba(11, 15, 26, 0.9), 0 0 0 2px currentColor, 0 0 14px rgba(240, 185, 11, 0.35);
+        background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.16), transparent 55%), #1b2436;
         color: inherit;
     }
 
@@ -2549,9 +2613,15 @@ body.dark-mode .advanced-notification.error {
     }
 
     .game-controls button {
-        min-height: 48px;
-        border-radius: 10px;
+        height: 52px;
+        min-height: 52px;
+        border-radius: 12px;
         margin: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        line-height: 1.1;
     }
 
     .game-controls button:hover {
@@ -2560,33 +2630,38 @@ body.dark-mode .advanced-notification.error {
 
     #clear-bets {
         flex: 1;
-        padding: 10px 8px;
-        background: rgba(239, 68, 68, 0.15) !important;
-        color: #ef4444;
-        border: 1px solid rgba(239, 68, 68, 0.35);
-        font-size: 0.85em;
+        padding: 10px 6px;
+        background: rgba(239, 68, 68, 0.12) !important;
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        font-size: 0.8em;
         font-weight: 700;
     }
 
     #repeat-bet {
         flex: 1;
-        padding: 10px 8px;
+        padding: 10px 6px;
         background: rgba(240, 185, 11, 0.1);
         color: #f0b90b;
-        border: 1px solid rgba(240, 185, 11, 0.35);
-        font-size: 0.85em;
+        border: 1px solid rgba(240, 185, 11, 0.4);
+        font-size: 0.8em;
         font-weight: 700;
     }
 
     #roll-dice {
         flex: 3;
         padding: 14px 12px;
-        background: linear-gradient(135deg, #00c853, #00a844);
-        color: #000000;
+        background: linear-gradient(180deg, #22d16a, #00a844);
+        color: #04180c;
         font-weight: 800;
-        font-size: 1em;
+        font-size: 1.02em;
+        letter-spacing: 0.01em;
         border: none;
-        box-shadow: 0 4px 16px rgba(0, 200, 83, 0.3);
+        box-shadow: 0 4px 14px rgba(0, 200, 83, 0.22);
+    }
+
+    #roll-dice:active {
+        transform: scale(0.985);
     }
 
     /* 5.7 Dice + Result */
@@ -2596,30 +2671,36 @@ body.dark-mode .advanced-notification.error {
         justify-content: center;
         gap: 10px;
         flex-wrap: wrap;
-        min-height: 52px;
+        min-height: 60px;
     }
 
     .dice-container {
         display: flex;
         justify-content: center;
-        gap: 8px;
+        gap: 6px;
         margin: 0;
+        padding: 6px;
+        border-radius: 16px;
+        background: rgba(17, 24, 39, 0.75);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
 
     .dice {
-        width: 64px;
-        height: 64px;
+        width: 56px;
+        height: 56px;
         background: #f8fafc;
         color: #0b0f1a;
-        border-radius: 10px;
-        font-size: 2.4em;
+        border-radius: 12px;
+        font-size: 2em;
+        line-height: 1;
         font-weight: 800;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
     }
 
     .dice.rolling {
         animation: mobileShake 0.3s ease-in-out infinite;
-        background: #fef08a;
+        background: #fde68a;
     }
 
     .result-message {
@@ -2653,7 +2734,7 @@ body.dark-mode .advanced-notification.error {
         padding: 0;
         background: transparent;
         border: none;
-        max-height: 32px;
+        max-height: 34px;
         overflow: hidden;
     }
 
@@ -2665,6 +2746,7 @@ body.dark-mode .advanced-notification.error {
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
+        align-items: center;
         gap: 6px;
         overflow-x: auto;
         scrollbar-width: none;
@@ -2679,17 +2761,24 @@ body.dark-mode .advanced-notification.error {
     .history-item,
     .history-placeholder {
         flex: 0 0 auto;
-        font-size: 0.65em;
-        padding: 4px 10px;
-        border-radius: 6px;
-        background: #111827;
+        font-size: 0.68em;
+        padding: 5px 10px;
+        border-radius: 8px;
+        background: rgba(17, 24, 39, 0.9);
         color: #94a3b8;
         border: 1px solid rgba(148, 163, 184, 0.18);
         white-space: nowrap;
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 6px;
         margin: 0;
+    }
+
+    .history-placeholder {
+        flex: 1 0 100%;
+        color: #94a3b8;
+        font-style: normal;
     }
 
     /* 5.9 Modals */
@@ -2731,9 +2820,16 @@ body.dark-mode .advanced-notification.error {
         gap: 6px;
     }
 
+    .bet-square,
+    .low-performance .bet-square {
+        min-height: 78px;
+        padding: 10px 4px;
+    }
+
     .chip {
-        width: 44px;
-        height: 44px;
+        width: 46px;
+        height: 46px;
+        font-size: 0.85em;
     }
 
     .history-container {
@@ -2744,8 +2840,8 @@ body.dark-mode .advanced-notification.error {
 /* Short viewports (< 700px height) */
 @media (max-width: 900px) and (max-height: 700px) {
     .game-container {
-        gap: 6px;
-        padding: 8px 12px;
+        gap: 7px;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     }
 
     .history-container {
@@ -2754,27 +2850,39 @@ body.dark-mode .advanced-notification.error {
 
     .bet-square,
     .low-performance .bet-square {
-        min-height: 66px;
+        min-height: 64px;
         padding: 8px 4px;
+    }
+
+    .bet-square .symbol {
+        font-size: 1.9em;
     }
 
     .betting-controls {
         gap: 8px;
     }
 
+    .game-controls button {
+        min-height: 48px;
+    }
+
     .dice {
         width: 46px;
         height: 46px;
-        font-size: 1.5em;
+        font-size: 1.6em;
+    }
+
+    .dice-container {
+        padding: 5px;
     }
 }
 
 
 /* Narrow phones: reclaim header space so the title never ellipses */
 @media (max-width: 600px) {
-    .header-section { gap: 8px; }
-    .logo-text { font-size: 0.85em; }
-    .logo-icon { font-size: 1.1em; }
-    .connection-status { font-size: 0.7em; padding: 4px 8px; }
-    .control-btn { width: 32px; height: 32px; font-size: 1em; }
+    .header-section { gap: 6px; }
+    .logo-text { font-size: 0.95em; }
+    .logo-icon { font-size: 1.2em; }
+    .connection-status { font-size: 0.6em; padding: 3px 6px; }
+    .control-btn { width: 36px; height: 36px; font-size: 0.95em; }
 }

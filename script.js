@@ -3058,11 +3058,24 @@ class LocalSocketMock {
 }
 
 // Register Service Worker for PWA functionality
+// Registration is cache-busted (?v=) and forces an update check, so a phone that
+// cached an older design replaces it on the next load instead of staying stale.
 if ('serviceWorker' in navigator) {
+    const hadController = !!navigator.serviceWorker.controller;
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+        // A new worker took over — reload once so the fresh CSS/JS is used.
+        if (hadController && !window.__caReloaded) {
+            window.__caReloaded = true;
+            window.location.reload();
+        }
+    });
+
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js')
             .then((registration) => {
                 console.log('Crown & Anchor: Service Worker registered successfully:', registration.scope);
+                registration.update().catch(() => {});
             })
             .catch((error) => {
                 console.log('Crown & Anchor: Service Worker registration failed:', error);

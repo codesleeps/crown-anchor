@@ -76,7 +76,14 @@ const server = http.createServer((req, res) => {
                 res.end(`Server Error: ${err.code}`);
             }
         } else {
-            res.writeHead(200, { 'Content-Type': contentType });
+            // App shell must revalidate, or phones keep rendering an old design
+            const headers = { 'Content-Type': contentType };
+            if (['.html', '.css', '.js', '.webmanifest'].includes(ext)) {
+                headers['Cache-Control'] = 'no-cache, max-age=0, must-revalidate';
+            } else {
+                headers['Cache-Control'] = 'public, max-age=86400';
+            }
+            res.writeHead(200, headers);
             res.end(content, 'utf-8');
         }
     });

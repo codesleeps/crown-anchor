@@ -24,7 +24,7 @@ print(f"assets stamped ?v={stamp}")
 PY
 
 # 2. copy the served files
-cp index.html style.css script.js server.js robots.txt sitemap.xml site.webmanifest \
+cp index.html style.css script.js sw.js server.js robots.txt sitemap.xml site.webmanifest \
    favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png \
    og-share.jpg og-image.jpg "$TARGET"/
 
