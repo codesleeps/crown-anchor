@@ -858,9 +858,12 @@ function handleClientDisconnect(client) {
         });
     }
 
-    if (tournament && tournament.status === 'active') {
+    if (tournament && tournament.status === 'active' && tournament.matches) {
         Object.keys(tournament.matches).forEach(matchId => {
             const match = tournament.matches[matchId];
+            // A match can already be gone (or half-built) when a socket drops:
+            // bail instead of throwing on match.status (crashed the process 10 Dec).
+            if (!match || !match.p1 || !match.p2) return;
             if (match.status !== 'completed') {
                 const isP1 = match.p1.socketId === client.id;
                 const isP2 = match.p2.socketId === client.id;
